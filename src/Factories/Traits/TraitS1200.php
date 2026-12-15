@@ -56,7 +56,7 @@ trait TraitS1200
             true
         );
         $this->node->insertBefore($ideEvento, $ideEmpregador);
-        
+
         $ide = $this->dom->createElement("ideTrabalhador");
         $this->dom->addChild(
             $ide,
@@ -70,7 +70,7 @@ trait TraitS1200
             !empty($this->std->idetrabalhador->nistrab) ? $this->std->idetrabalhador->nistrab : null,
             false
         );
-        
+
         if (!empty($this->std->idetrabalhador->infomv)) {
             $info = $this->dom->createElement("infoMV");
             $this->dom->addChild(
@@ -109,7 +109,7 @@ trait TraitS1200
             }
             $ide->appendChild($info);
         }
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $ic = $this->std->idetrabalhador->infocomplem;
             $infoComplem = $this->dom->createElement("infoComplem");
@@ -180,9 +180,9 @@ trait TraitS1200
                 $ide->appendChild($procJudTrab);
             }
         }
-        
+
         $this->node->appendChild($ide);
-        
+
         foreach ($this->std->dmdev as $dm) {
             $dmDev = $this->dom->createElement("dmDev");
             $this->dom->addChild(
@@ -279,7 +279,7 @@ trait TraitS1200
                             );
                             $remunPerApur->appendChild($itensRemun);
                         }
-                        
+
                         if (!empty($rpa->infosaudecolet->detoper)) {
                             $infoSaudeColet = $this->dom->createElement("infoSaudeColet");
                             foreach ($rpa->infosaudecolet->detoper as $dop) {
@@ -495,7 +495,7 @@ trait TraitS1200
                             }
                             $ideADC->appendChild($idePeriodo);
                         }
-                        
+
                         $infoPerAnt->appendChild($ideADC);
                     }
                     $dmDev->appendChild($infoPerAnt);
@@ -530,7 +530,7 @@ trait TraitS1200
         //$this->xml = $this->dom->saveXML($this->eSocial);
         $this->sign();
     }
-    
+
     /**
      * builder for version S.1.0.0
      */
@@ -583,7 +583,7 @@ trait TraitS1200
             true
         );
         $this->node->insertBefore($ideEvento, $ideEmpregador);
-        
+
         $ide = $this->dom->createElement("ideTrabalhador");
         $this->dom->addChild(
             $ide,
@@ -592,7 +592,7 @@ trait TraitS1200
             true
         );
 
-        
+
         if (!empty($this->std->idetrabalhador->infomv)) {
             $info = $this->dom->createElement("infoMV");
             $this->dom->addChild(
@@ -631,7 +631,7 @@ trait TraitS1200
             }
             $ide->appendChild($info);
         }
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $ic = $this->std->idetrabalhador->infocomplem;
             $infoComplem = $this->dom->createElement("infoComplem");
@@ -711,13 +711,13 @@ trait TraitS1200
                     "dia",
                     !empty($dia->dia) ? $dia->dia : null,
                     true
-                );    
+                );
             }
             $ide->appendChild($infoInterm);
         }
-        
+
         $this->node->appendChild($ide);
-        
+
         foreach ($this->std->dmdev as $dm) {
             $dmDev = $this->dom->createElement("dmDev");
             $this->dom->addChild(
@@ -816,7 +816,7 @@ trait TraitS1200
                             }
                             $remunPerApur->appendChild($itensRemun);
                         }
-                        
+
                         if (!empty($rpa->infoagnocivo)) {
                             $infoAgNocivo = $this->dom->createElement("infoAgNocivo");
                             $this->dom->addChild(
@@ -958,7 +958,7 @@ trait TraitS1200
                             }
                             $ideADC->appendChild($idePeriodo);
                         }
-                        
+
                         $infoPerAnt->appendChild($ideADC);
                     }
                     $dmDev->appendChild($infoPerAnt);
@@ -1046,7 +1046,7 @@ trait TraitS1200
             true
         );
         $this->node->insertBefore($ideEvento, $ideEmpregador);
-        
+
         $ide = $this->dom->createElement("ideTrabalhador");
         $this->dom->addChild(
             $ide,
@@ -1055,7 +1055,7 @@ trait TraitS1200
             true
         );
 
-        
+
         if (!empty($this->std->idetrabalhador->infomv)) {
             $info = $this->dom->createElement("infoMV");
             $this->dom->addChild(
@@ -1094,7 +1094,7 @@ trait TraitS1200
             }
             $ide->appendChild($info);
         }
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $ic = $this->std->idetrabalhador->infocomplem;
             $infoComplem = $this->dom->createElement("infoComplem");
@@ -1174,13 +1174,13 @@ trait TraitS1200
                     "dia",
                     !empty($dia->dia) ? $dia->dia : null,
                     true
-                );    
+                );
             }
             $ide->appendChild($infoInterm);
         }
-        
+
         $this->node->appendChild($ide);
-        
+
         foreach ($this->std->dmdev as $dm) {
             $dmDev = $this->dom->createElement("dmDev");
             $this->dom->addChild(
@@ -1279,7 +1279,7 @@ trait TraitS1200
                             }
                             $remunPerApur->appendChild($itensRemun);
                         }
-                        
+
                         if (!empty($rpa->infoagnocivo)) {
                             $infoAgNocivo = $this->dom->createElement("infoAgNocivo");
                             $this->dom->addChild(
@@ -1427,7 +1427,7 @@ trait TraitS1200
                             }
                             $ideADC->appendChild($idePeriodo);
                         }
-                        
+
                         $infoPerAnt->appendChild($ideADC);
                     }
                     $dmDev->appendChild($infoPerAnt);
@@ -1456,7 +1456,7 @@ trait TraitS1200
                 );
                 $dmDev->appendChild($infoComplCont);
             }
-            
+
             $this->node->appendChild($dmDev);
         }
         $this->eSocial->appendChild($this->node);
@@ -1516,7 +1516,7 @@ trait TraitS1200
             true
         );
         $this->node->insertBefore($ideEvento, $ideEmpregador);
-        
+
         $ide = $this->dom->createElement("ideTrabalhador");
         $this->dom->addChild(
             $ide,
@@ -1525,7 +1525,7 @@ trait TraitS1200
             true
         );
 
-        
+
         if (!empty($this->std->idetrabalhador->infomv)) {
             $info = $this->dom->createElement("infoMV");
             $this->dom->addChild(
@@ -1564,7 +1564,7 @@ trait TraitS1200
             }
             $ide->appendChild($info);
         }
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $ic = $this->std->idetrabalhador->infocomplem;
             $infoComplem = $this->dom->createElement("infoComplem");
@@ -1644,13 +1644,13 @@ trait TraitS1200
                     "dia",
                     !empty($dia->dia) ? $dia->dia : null,
                     true
-                );    
+                );
             }
             $ide->appendChild($infoInterm);
         }
-        
+
         $this->node->appendChild($ide);
-        
+
         foreach ($this->std->dmdev as $dm) {
             $dmDev = $this->dom->createElement("dmDev");
             $this->dom->addChild(
@@ -1673,7 +1673,7 @@ trait TraitS1200
                     $dm->indrra,
                     true
                 );
-    
+
                 if (isset($dm->inforra) && !empty($dm->inforra)) {
                     $infoRRA = $this->dom->createElement("infoRRA");
                     $this->dom->addChild(
@@ -1689,7 +1689,7 @@ trait TraitS1200
                             "nrProcRRA",
                             $dm->inforra->nrprocrra,
                             true
-                        );    
+                        );
                     }
 
                     $this->dom->addChild(
@@ -1838,7 +1838,7 @@ trait TraitS1200
                             }
                             $remunPerApur->appendChild($itensRemun);
                         }
-                        
+
                         if (!empty($rpa->infoagnocivo)) {
                             $infoAgNocivo = $this->dom->createElement("infoAgNocivo");
                             $this->dom->addChild(
@@ -1986,7 +1986,7 @@ trait TraitS1200
                             }
                             $ideADC->appendChild($idePeriodo);
                         }
-                        
+
                         $infoPerAnt->appendChild($ideADC);
                     }
                     $dmDev->appendChild($infoPerAnt);
@@ -2015,7 +2015,7 @@ trait TraitS1200
                 );
                 $dmDev->appendChild($infoComplCont);
             }
-            
+
             $this->node->appendChild($dmDev);
         }
         $this->eSocial->appendChild($this->node);
@@ -2074,8 +2074,9 @@ trait TraitS1200
             $this->verProc,
             true
         );
+
         $this->node->insertBefore($ideEvento, $ideEmpregador);
-        
+
         $ide = $this->dom->createElement("ideTrabalhador");
         $this->dom->addChild(
             $ide,
@@ -2084,7 +2085,7 @@ trait TraitS1200
             true
         );
 
-        
+
         if (!empty($this->std->idetrabalhador->infomv)) {
             $info = $this->dom->createElement("infoMV");
             $this->dom->addChild(
@@ -2123,7 +2124,7 @@ trait TraitS1200
             }
             $ide->appendChild($info);
         }
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $ic = $this->std->idetrabalhador->infocomplem;
             $infoComplem = $this->dom->createElement("infoComplem");
@@ -2203,13 +2204,13 @@ trait TraitS1200
                     "dia",
                     !empty($dia->dia) ? $dia->dia : null,
                     true
-                );    
+                );
             }
             $ide->appendChild($infoInterm);
         }
-        
+
         $this->node->appendChild($ide);
-        
+
         foreach ($this->std->dmdev as $dm) {
             $dmDev = $this->dom->createElement("dmDev");
             $this->dom->addChild(
@@ -2232,7 +2233,6 @@ trait TraitS1200
                     $dm->indrra,
                     true
                 );
-    
                 if (isset($dm->inforra) && !empty($dm->inforra)) {
                     $infoRRA = $this->dom->createElement("infoRRA");
                     $this->dom->addChild(
@@ -2247,8 +2247,8 @@ trait TraitS1200
                             $infoRRA,
                             "nrProcRRA",
                             $dm->inforra->nrprocrra,
-                            true
-                        );    
+                            false
+                        );
                     }
 
                     $this->dom->addChild(
@@ -2429,7 +2429,7 @@ trait TraitS1200
                                 $itensRemun->appendChild($descfolha);
                             };
                         }
-                        
+
                         if (!empty($rpa->infoagnocivo)) {
                             $infoAgNocivo = $this->dom->createElement("infoAgNocivo");
                             $this->dom->addChild(
@@ -2577,7 +2577,7 @@ trait TraitS1200
                             }
                             $ideADC->appendChild($idePeriodo);
                         }
-                        
+
                         $infoPerAnt->appendChild($ideADC);
                     }
                     $dmDev->appendChild($infoPerAnt);
@@ -2606,7 +2606,7 @@ trait TraitS1200
                 );
                 $dmDev->appendChild($infoComplCont);
             }
-            
+
             $this->node->appendChild($dmDev);
         }
         $this->eSocial->appendChild($this->node);

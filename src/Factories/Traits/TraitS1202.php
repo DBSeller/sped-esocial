@@ -6,7 +6,7 @@ use NFePHP\eSocial\Common\FactoryId;
 
 trait TraitS1202
 {
-    
+
     /**
      * builder for version 2.5.0
      */
@@ -133,7 +133,7 @@ trait TraitS1202
         if (isset($this->std->dmdev)) {
             foreach ($this->std->dmdev as $dev) {
                 $dmDev = $this->dom->createElement("dmDev");
-
+                dd($dmDev);
                 $this->dom->addChild(
                     $dmDev,
                     "ideDmDev",
@@ -470,7 +470,7 @@ trait TraitS1202
         $this->sign();
     }
 
-    
+
     /**
      * builder for version S.1.0.0
      */
@@ -531,7 +531,7 @@ trait TraitS1202
             $this->std->idetrabalhador->cpftrab,
             true
         );
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $info = $this->dom->createElement("infoComplem");
             $this->dom->addChild(
@@ -547,7 +547,7 @@ trait TraitS1202
                 true
             );
             if (!empty($this->std->idetrabalhador->infocomplem->sucessaovinc)) {
-                $vin =  $this->std->idetrabalhador->infocomplem->sucessaovinc;
+                $vin = $this->std->idetrabalhador->infocomplem->sucessaovinc;
                 $succ = $this->dom->createElement("sucessaoVinc");
                 $this->dom->addChild(
                     $succ,
@@ -818,7 +818,7 @@ trait TraitS1202
             $this->std->idetrabalhador->cpftrab,
             true
         );
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $info = $this->dom->createElement("infoComplem");
             $this->dom->addChild(
@@ -834,7 +834,7 @@ trait TraitS1202
                 true
             );
             if (!empty($this->std->idetrabalhador->infocomplem->sucessaovinc)) {
-                $vin =  $this->std->idetrabalhador->infocomplem->sucessaovinc;
+                $vin = $this->std->idetrabalhador->infocomplem->sucessaovinc;
                 $succ = $this->dom->createElement("sucessaoVinc");
                 $this->dom->addChild(
                     $succ,
@@ -1045,11 +1045,11 @@ trait TraitS1202
         $this->sign();
     }
 
-     /**
+    /**
      * builder for version S.1.2.0
      */
     protected function toNodeS120()
-    {   
+    {
         $ideEmpregador = $this->node->getElementsByTagName('ideEmpregador')->item(0);
         //o idEvento pode variar de evento para evento
         //então cada factory individualmente terá de construir o seu
@@ -1105,7 +1105,7 @@ trait TraitS1202
             $this->std->idetrabalhador->cpftrab,
             true
         );
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $info = $this->dom->createElement("infoComplem");
             $this->dom->addChild(
@@ -1121,7 +1121,7 @@ trait TraitS1202
                 true
             );
             if (!empty($this->std->idetrabalhador->infocomplem->sucessaovinc)) {
-                $vin =  $this->std->idetrabalhador->infocomplem->sucessaovinc;
+                $vin = $this->std->idetrabalhador->infocomplem->sucessaovinc;
                 $succ = $this->dom->createElement("sucessaoVinc");
                 $this->dom->addChild(
                     $succ,
@@ -1166,7 +1166,6 @@ trait TraitS1202
                 $dm->codcateg,
                 true
             );
-
             if (isset($dm->indrra) && !empty($dm->indrra)) {
                 $this->dom->addChild(
                     $dmdev,
@@ -1174,7 +1173,7 @@ trait TraitS1202
                     $dm->indrra,
                     true
                 );
-            
+
                 if (!empty($dm->inforra)) {
                     $inforra = $this->dom->createElement("infoRRA");
                     $this->dom->addChild(
@@ -1231,14 +1230,14 @@ trait TraitS1202
                                 $adv->tpinsc,
                                 true
                             );
-        
+
                             $this->dom->addChild(
                                 $ideadv,
                                 "nrInsc",
                                 $adv->nrinsc,
                                 true
                             );
-        
+
                             $this->dom->addChild(
                                 $ideadv,
                                 "vlrAdv",
@@ -1249,7 +1248,7 @@ trait TraitS1202
                         }
                         $inforra->appendChild($ideadv);
                     }
-                    
+
                 }
             }
             if (!empty($dm->infoperapur)) {
@@ -1418,13 +1417,14 @@ trait TraitS1202
         //$this->xml = $this->dom->saveXML($this->eSocial);
         $this->sign();
     }
-    
+
     /**
      * builder for version S.1.3.0
      */
     protected function toNodeS130()
-    {   
+    {
         $ideEmpregador = $this->node->getElementsByTagName('ideEmpregador')->item(0);
+
         //o idEvento pode variar de evento para evento
         //então cada factory individualmente terá de construir o seu
         $ideEvento = $this->dom->createElement("ideEvento");
@@ -1479,7 +1479,7 @@ trait TraitS1202
             $this->std->idetrabalhador->cpftrab,
             true
         );
-        
+
         if (!empty($this->std->idetrabalhador->infocomplem)) {
             $info = $this->dom->createElement("infoComplem");
             $this->dom->addChild(
@@ -1495,7 +1495,7 @@ trait TraitS1202
                 true
             );
             if (!empty($this->std->idetrabalhador->infocomplem->sucessaovinc)) {
-                $vin =  $this->std->idetrabalhador->infocomplem->sucessaovinc;
+                $vin = $this->std->idetrabalhador->infocomplem->sucessaovinc;
                 $succ = $this->dom->createElement("sucessaoVinc");
                 $this->dom->addChild(
                     $succ,
@@ -1525,6 +1525,7 @@ trait TraitS1202
             }
             $ideTrabalhador->appendChild($info);
         }
+
         $this->node->appendChild($ideTrabalhador);
         foreach ($this->std->dmdev as $dm) {
             $dmdev = $this->dom->createElement("dmDev");
@@ -1540,7 +1541,6 @@ trait TraitS1202
                 $dm->codcateg,
                 true
             );
-
             if (isset($dm->indrra) && !empty($dm->indrra)) {
                 $this->dom->addChild(
                     $dmdev,
@@ -1548,82 +1548,84 @@ trait TraitS1202
                     $dm->indrra,
                     true
                 );
-            
-                if (!empty($dm->inforra)) {
-                    $inforra = $this->dom->createElement("infoRRA");
+
+                if (isset($dm->inforra) && !empty($dm->inforra)) {
+                    $infoRRA = $this->dom->createElement("infoRRA");
                     $this->dom->addChild(
-                        $inforra,
+                        $infoRRA,
                         "tpProcRRA",
                         $dm->inforra->tpprocrra,
                         true
                     );
+
+                    if (isset($dm->inforra->nrprocrra) && !empty($dm->inforra->nrprocrra)) {
+                        $this->dom->addChild(
+                            $infoRRA,
+                            "nrProcRRA",
+                            $dm->inforra->nrprocrra,
+                            false
+                        );
+                    }
+
                     $this->dom->addChild(
-                        $inforra,
-                        "nrProcRRA",
-                        $dm->inforra->nrprocrra,
-                        true
-                    );
-                    $this->dom->addChild(
-                        $inforra,
+                        $infoRRA,
                         "descRRA",
                         $dm->inforra->descrra,
                         true
                     );
 
                     $this->dom->addChild(
-                        $inforra,
+                        $infoRRA,
                         "qtdMesesRRA",
                         $dm->inforra->qtdmesesrra,
                         true
                     );
 
                     if (isset($dm->inforra->despprocjud) && !empty($dm->inforra->despprocjud)) {
-                        $despprocjud = $this->dom->createElement("despProcJud");
+                        $despProcJud = $this->dom->createElement("despProcJud");
+
                         $this->dom->addChild(
-                            $despprocjud,
+                            $despProcJud,
                             "vlrDespCustas",
                             $dm->inforra->despprocjud->vlrdespcustas,
                             true
                         );
-
                         $this->dom->addChild(
-                            $despprocjud,
+                            $despProcJud,
                             "vlrDespAdvogados",
                             $dm->inforra->despprocjud->vlrdespadvogados,
                             true
                         );
-                        $inforra->appendChild($despprocjud);
+                        $infoRRA->appendChild($despProcJud);
                     }
-                    $dmdev->appendChild($inforra);
 
                     if (isset($dm->inforra->ideadv) && !empty($dm->inforra->ideadv)) {
-                        $ideadv = $this->dom->createElement("ideAdv");
-                        foreach ($dm->inforra->ideadv as $adv) {
+                        foreach ($dm->inforra->ideadv as $iideadv) {
+                            $ideadv = $this->dom->createElement("ideAdv");
                             $this->dom->addChild(
                                 $ideadv,
                                 "tpInsc",
-                                $adv->tpinsc,
+                                $iideadv->tpinsc,
                                 true
                             );
-        
                             $this->dom->addChild(
                                 $ideadv,
                                 "nrInsc",
-                                $adv->nrinsc,
+                                $iideadv->nrinsc,
                                 true
                             );
-        
-                            $this->dom->addChild(
-                                $ideadv,
-                                "vlrAdv",
-                                $adv->vlradv,
-                                true
-                            );
-
+                            if (isset($iideadv->vlradv) && !empty($iideadv->vlradv)) {
+                                $this->dom->addChild(
+                                    $ideadv,
+                                    "vlrAdv",
+                                    $iideadv->vlradv,
+                                    true
+                                );
+                            }
+                            $infoRRA->appendChild($ideadv);
                         }
-                        $inforra->appendChild($ideadv);
                     }
-                    
+                    $dmdev->appendChild($infoRRA);
                 }
             }
             if (!empty($dm->infoperapur)) {
