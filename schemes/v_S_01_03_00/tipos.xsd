@@ -276,16 +276,7 @@
         </xs:annotation>
         <xs:sequence>
             <xs:element name="tpInsc" type="TS_tpInsc_1" />
-            <xs:element name="nrInsc">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Informar o número de inscrição do contribuinte de acordo com o tipo de inscrição indicado no campo {ideEmpregador/tpInsc}(./tpInsc) e conforme informado em S-1000.</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:string">
-                        <xs:pattern value="\d{8}|\d{14}" />
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
+            <xs:element name="nrInsc" type="TS_nrInsc_8_14" />
         </xs:sequence>
     </xs:complexType>
 
@@ -346,6 +337,7 @@
             </xs:element>
         </xs:sequence>
     </xs:complexType>
+
     <!-- Grupo {infoRRA} -->
 
     <xs:complexType name="T_infoRRA">
@@ -419,6 +411,25 @@
                         </xs:element>
                     </xs:sequence>
                 </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Grupo {descFolha} (S-1200, S-1202 e S-1207) -->
+
+    <xs:complexType name="T_descFolha">
+        <xs:annotation>
+            <xs:documentation>Informações de desconto do empréstimo em folha.</xs:documentation>
+            <xs:documentation>CONDICAO_GRUPO: O (se {}(1010_infoRubrica_inclusao_dadosRubrica_natRubr) em S-1010 = [9253]); N (nos demais casos)</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="tpDesc" type="TS_tpDesc" />
+            <xs:element name="instFinanc" type="TS_instFinanc" />
+            <xs:element name="nrDoc" type="TS_nrDoc" />
+            <xs:element name="observacao" minOccurs="0" type="TS_observacao">
+                <xs:annotation>
+                    <xs:documentation>Outras informações do desconto.</xs:documentation>
+                </xs:annotation>
             </xs:element>
         </xs:sequence>
     </xs:complexType>
@@ -513,7 +524,6 @@
             </xs:element>
         </xs:sequence>
     </xs:complexType>
-
 
     <!-- Grupo {nascimento} -->
 
@@ -729,76 +739,42 @@
 
     <xs:complexType name="T_horContratual">
         <xs:sequence>
-            <xs:element name="qtdHrsSem" minOccurs="0">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Quantidade média de horas relativas à jornada semanal do trabalhador.</xs:documentation>
-                        <xs:documentation>Validação: Deve ser preenchida se {codCateg}(../codCateg) for diferente de [111]. Se informada, deve ser maior que 0 (zero).</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:decimal">
-                        <xs:totalDigits value="4" />
-                        <xs:fractionDigits value="2" />
-                        <xs:minExclusive value="0" />
-                        <xs:maxInclusive value="99.99" />
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
-            <xs:element name="tpJornada">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Tipo de jornada.</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:byte">
-                        <xs:enumeration value="2">
-                            <xs:annotation>
-                                <xs:documentation>Jornada 12 x 36 (12 horas de trabalho seguidas de 36 horas ininterruptas de descanso)</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="3">
-                            <xs:annotation>
-                                <xs:documentation>Jornada com horário diário fixo e folga variável</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="4">
-                            <xs:annotation>
-                                <xs:documentation>Jornada com horário diário fixo e folga fixa (no domingo)</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="5">
-                            <xs:annotation>
-                                <xs:documentation>Jornada com horário diário fixo e folga fixa (exceto no domingo)</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="6">
-                            <xs:annotation>
-                                <xs:documentation>Jornada com horário diário fixo e folga fixa (em outro dia da semana), com folga adicional periódica no domingo</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="7">
-                            <xs:annotation>
-                                <xs:documentation>Turno ininterrupto de revezamento</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                        <xs:enumeration value="9">
-                            <xs:annotation>
-                                <xs:documentation>Demais tipos de jornada</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
+            <xs:element name="qtdHrsSem" minOccurs="0" type="TS_qtdHrsSem" />
+            <xs:element name="tpJornada" type="TS_tpJornada" />
             <xs:element name="tmpParc" type="TS_tmpParc" />
-            <xs:element name="horNoturno" minOccurs="0" type="TS_sim_nao">
+            <xs:element name="horNoturno" minOccurs="0" type="TS_horNoturno" />
+            <xs:element name="dscJorn" type="TS_dscJorn" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="T_horContratual_2206">
+        <xs:sequence>
+            <xs:element name="qtdHrsSem" minOccurs="0" type="TS_qtdHrsSem">
                 <xs:annotation>
-                    <xs:documentation>Indicar se a jornada semanal possui horário noturno (no todo ou em parte).</xs:documentation>
-                    <xs:documentation>Validação: Informação obrigatória se {codCateg}(../codCateg) for diferente de [111].</xs:documentation>
+                    <xs:documentation>Quantidade média de horas relativas à jornada semanal do trabalhador.</xs:documentation>
+                    <xs:documentation>Validação: Deve ser preenchida se {codCateg}(../codCateg) for diferente de [111]. Se informada, deve ser maior que 0 (zero).</xs:documentation>
+                    <xs:documentation>Caso {dtAlteracao}(2206_altContratual_dtAlteracao) seja igual ou posterior a [2026-11-23]:</xs:documentation>
+                    <xs:documentation>a) Se {tmpParc}(./tmpParc) = [1], deve ser menor ou igual a [25];</xs:documentation>
+                    <xs:documentation>b) Se {tmpParc}(./tmpParc) = [2], deve ser menor ou igual a [30];</xs:documentation>
+                    <xs:documentation>c) Se {tmpParc}(./tmpParc) = [3], deve ser menor ou igual a [26].</xs:documentation>
                 </xs:annotation>
             </xs:element>
-            <xs:element name="dscJorn" type="TS_texto_999">
+            <xs:element name="tpJornada" type="TS_tpJornada">
                 <xs:annotation>
-                    <xs:documentation>Descrição da jornada semanal contratual, contendo os dias da semana e os respectivos horários contratuais (entrada, saída e intervalos).</xs:documentation>
+                    <xs:documentation>Tipo de jornada.</xs:documentation>
+                    <xs:documentation>Validação: Se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2026-12-16], somente podem ser informados os valores [2, 7, 9, 13, 14, 15, 16, 17, 18, 19].</xs:documentation>
+                    <xs:documentation>Caso {dtAlteracao}(2206_altContratual_dtAlteracao) seja anterior a [2026-12-01], não podem ser informados os valores [13, 14, 15, 16, 17, 18, 19].</xs:documentation>
                 </xs:annotation>
             </xs:element>
+            <xs:element name="tmpParc" type="TS_tmpParc">
+                <xs:annotation>
+                    <xs:documentation>Preencher com o código relativo ao tipo de contrato em tempo parcial.</xs:documentation>
+                    <xs:documentation>Validação: O código [1] só é válido se {codCateg}(../codCateg) = [104]. Os códigos [2, 3] não são válidos se {codCateg}(../codCateg) = [104].</xs:documentation>
+                    <xs:documentation>Se {tpJornada}(./tpJornada) = [2] e {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2026-11-23], deve ser igual a [0].</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="horNoturno" minOccurs="0" type="TS_horNoturno" />
+            <xs:element name="dscJorn" type="TS_dscJorn" />
         </xs:sequence>
     </xs:complexType>
 
@@ -916,9 +892,24 @@
         </xs:sequence>
     </xs:complexType>
 
-    <!-- Grupo {infoMV} -->
+    <!-- Grupo {infoSimples} -->
 
-    <xs:complexType name="T_infoSimples">
+    <xs:complexType name="T_infoSimples_S-2299">
+        <xs:annotation>
+            <xs:documentation>Informação relativa a empresas do Simples</xs:documentation>
+            <xs:documentation>DESCRICAO_COMPLETA:Informação relativa a empresas enquadradas no regime de tributação Simples Nacional.</xs:documentation>
+            <xs:documentation>CONDICAO_GRUPO: O (se {classTrib}(1000_infoEmpregador_inclusao_infoCadastro_classTrib) em S-1000 = [03] no mês/ano de {dtDeslig}(2299_infoDeslig_dtDeslig)); N (nos demais casos)</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="indSimples" type="TS_indSimples">
+                <xs:annotation>
+                    <xs:documentation>Indicador de contribuição substituída.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="T_infoSimples_S-2399">
         <xs:annotation>
             <xs:documentation>Informação relativa a empresas do Simples</xs:documentation>
             <xs:documentation>DESCRICAO_COMPLETA:Informação relativa a empresas enquadradas no regime de tributação Simples Nacional.</xs:documentation>
@@ -1184,59 +1175,6 @@
         </xs:sequence>
     </xs:complexType>
 
-    <!-- Grupo {descFolha} (S-1200, S-1202, S-1207, S-2299 e S-2399) -->
-
-    <xs:complexType name="T_descFolha">
-        <xs:annotation>
-            <xs:documentation>Informações de desconto do empréstimo em folha.</xs:documentation>
-            <xs:documentation>CONDICAO_GRUPO: O (se {}(1010_infoRubrica_inclusao_dadosRubrica_natRubr) em S-1010 = [9253]); N (nos demais casos)</xs:documentation>
-        </xs:annotation>
-        <xs:sequence>
-            <xs:element name="tpDesc">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Indicativo do tipo de desconto.</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:byte">
-                        <xs:enumeration value="1">
-                            <xs:annotation>
-                                <xs:documentation>eConsignado</xs:documentation>
-                            </xs:annotation>
-                        </xs:enumeration>
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
-            <xs:element name="instFinanc">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Código da Instituição Financeira concedente do empréstimo.</xs:documentation>
-                        <xs:documentation>Validação: Deve ser um código válido, conforme tabela do Banco Central.</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:string">
-                        <xs:pattern value="\d{3}" />
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
-            <xs:element name="nrDoc">
-                <xs:simpleType>
-                    <xs:annotation>
-                        <xs:documentation>Número do contrato referente ao empréstimo.</xs:documentation>
-                    </xs:annotation>
-                    <xs:restriction base="xs:string">
-                        <xs:minLength value="1" />
-                        <xs:maxLength value="15" />
-                        <xs:pattern value="[A-Za-z0-9][-_A-Za-z0-9/.//]{0,13}[A-Za-z0-9]" />
-                    </xs:restriction>
-                </xs:simpleType>
-            </xs:element>
-            <xs:element name="observacao" minOccurs="0" type="TS_observacao">
-                <xs:annotation>
-                    <xs:documentation>Outras informações do desconto.</xs:documentation>
-                </xs:annotation>
-            </xs:element>
-        </xs:sequence>
-    </xs:complexType>
-
     <!-- Campo {Id} -->
 
     <xs:simpleType name="TS_Id">
@@ -1246,7 +1184,7 @@
         </xs:annotation>
         <xs:restriction base="xs:ID">
             <xs:length value="36" />
-            <xs:pattern value="ID\d{34}" />
+            <xs:pattern value="ID\d{1}[A-Z0-9]{12}\d{21}" />
         </xs:restriction>
     </xs:simpleType>
 
@@ -1679,34 +1617,44 @@
 
     <xs:simpleType name="TS_nrInsc_8_11_14">
         <xs:restriction base="xs:string">
-            <xs:pattern value="\d{8}|\d{11}|\d{14}" />
+            <xs:pattern value="[A-Z0-9]{8}|\d{11}|[A-Z0-9]{12}\d{2}" />
         </xs:restriction>
     </xs:simpleType>
 
     <xs:simpleType name="TS_nrInsc_12_14">
         <xs:restriction base="xs:string">
-            <xs:pattern value="\d{12}|\d{14}" />
+            <xs:pattern value="\d{12}|[A-Z0-9]{12}\d{2}" />
         </xs:restriction>
     </xs:simpleType>
 
     <xs:simpleType name="TS_nrInsc_11_12_14">
         <xs:restriction base="xs:string">
-            <xs:pattern value="\d{11}|\d{12}|\d{14}" />
+            <xs:pattern value="\d{11}|\d{12}|[A-Z0-9]{12}\d{2}" />
         </xs:restriction>
     </xs:simpleType>
 
     <xs:simpleType name="TS_nrInsc_11_14">
         <xs:restriction base="xs:string">
-            <xs:pattern value="\d{11}|\d{14}" />
+            <xs:pattern value="\d{11}|[A-Z0-9]{12}\d{2}" />
         </xs:restriction>
     </xs:simpleType>
 
     <xs:simpleType name="TS_cnpj">
         <xs:restriction base="xs:string">
-            <xs:pattern value="\d{14}" />
+            <xs:length value="14" />
+            <xs:pattern value="[A-Z0-9]{12}\d{2}" />
         </xs:restriction>
     </xs:simpleType>
-    
+
+    <xs:simpleType name="TS_nrInsc_8_14">
+        <xs:annotation>
+            <xs:documentation>Informar o número de inscrição do contribuinte de acordo com o tipo de inscrição indicado no campo {ideEmpregador/tpInsc}(./tpInsc) e conforme informado em S-1000.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{8}|[A-Z0-9]{12}\d{2}" />
+        </xs:restriction>
+    </xs:simpleType>
+
     <!-- Campo {iniValid} -->
 
     <xs:simpleType name="TS_iniValid">
@@ -1970,6 +1918,18 @@
         </xs:restriction>
     </xs:simpleType>
 
+    <!-- Campo {natRubr} -->
+
+    <xs:simpleType name="TS_natRubr">
+        <xs:annotation>
+            <xs:documentation>Informar o código de classificação da rubrica.</xs:documentation>
+            <xs:documentation>Validação: Deve ser um código válido e existente na Tabela 03.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:pattern value="\d{4}" />
+        </xs:restriction>
+    </xs:simpleType>
+
     <!-- Campo {observacao} -->
 
     <xs:simpleType name="TS_observacao">
@@ -1978,6 +1938,13 @@
         </xs:annotation>
         <xs:restriction base="TS_texto_255" />
     </xs:simpleType>
+
+    <xs:simpleType name="TS_observacao_trab">
+        <xs:annotation>
+            <xs:documentation>Observação relacionada ao contrato de trabalho.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_texto_255" />
+    </xs:simpleType>    
 
     <!-- Campo {tpLotacao} -->
 
@@ -2130,7 +2097,8 @@
     <xs:simpleType name="TS_cpfDepIR">
         <xs:annotation>
             <xs:documentation>Número de inscrição no CPF.</xs:documentation>
-            <xs:documentation>Validação: Deve ser um CPF válido e diferente do CPF do declarante pessoa física ({ideEmpregador/nrInsc}(/ideEmpregador_nrInsc)) e do beneficiário ({cpfBenef}(../../cpfBenef)).</xs:documentation>
+            <xs:documentation>Validação: Informação validada na base de dados do CPF.</xs:documentation>
+            <xs:documentation>Deve ser diferente do CPF do declarante pessoa física ({ideEmpregador/nrInsc}(/ideEmpregador_nrInsc)) e do beneficiário ({cpfBenef}(../../cpfBenef)).</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_cpf" />
     </xs:simpleType>
@@ -2139,6 +2107,7 @@
         <xs:annotation>
             <xs:documentation>Número de inscrição no CPF.</xs:documentation>
             <xs:documentation>Validação: Deve ser um CPF de dependente cadastrado no eSocial (S-2200/S-2205/S-2300/S-2400/S-2405 ou no grupo {infoDep}(1210_ideBenef_infoIRComplem_infoDep)).</xs:documentation>
+            <xs:documentation>Não podem ser informados os números [00000000000, 00000000191, 11111111111, 22222222222, 33333333333, 44444444444, 55555555555, 66666666666, 77777777777, 88888888888, 99999999999].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_cpf" />
     </xs:simpleType>
@@ -2147,6 +2116,7 @@
         <xs:annotation>
             <xs:documentation>Número do CPF do dependente/beneficiário da pensão alimentícia.</xs:documentation>
             <xs:documentation>Validação: Deve ser um CPF de dependente cadastrado no eSocial (S-2200/S-2205/S-2300/S-2400/S-2405 ou no grupo {infoDep}(../../infoDep)).</xs:documentation>
+            <xs:documentation>Não podem ser informados os números [00000000000, 00000000191, 11111111111, 22222222222, 33333333333, 44444444444, 55555555555, 66666666666, 77777777777, 88888888888, 99999999999].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_cpf" />
     </xs:simpleType>
@@ -2154,7 +2124,8 @@
     <xs:simpleType name="TS_cpfDep">
         <xs:annotation>
             <xs:documentation>Número de inscrição no CPF.</xs:documentation>
-            <xs:documentation>Validação: Deve ser um número de CPF válido, observando o que segue:</xs:documentation>
+            <xs:documentation>Validação: Informação validada na base de dados do CPF. Essa integração não deve ser realizada quando se tratar de recepção de evento extemporâneo.</xs:documentation>
+            <xs:documentation>Também deve observar o que segue:</xs:documentation>
             <xs:documentation>a) O preenchimento é obrigatório se {depIRRF}(./depIRRF) = [S];</xs:documentation>
             <xs:documentation>b) Em arquivo de empregador Pessoa Física, deve ser diferente do CPF informado em {ideEmpregador}(/ideEmpregador);</xs:documentation>
             <xs:documentation>c) Não pode haver mais de um dependente com o mesmo número de CPF.</xs:documentation>
@@ -2165,7 +2136,8 @@
     <xs:simpleType name="TS_cpfDepBenef">
         <xs:annotation>
             <xs:documentation>Número de inscrição no CPF.</xs:documentation>
-            <xs:documentation>Validação: Deve ser um número de CPF válido, observando o que segue:</xs:documentation>
+            <xs:documentation>Validação: Informação validada na base de dados do CPF. Essa integração não deve ser realizada quando se tratar de recepção de evento extemporâneo.</xs:documentation>
+            <xs:documentation>Também deve observar o que segue:</xs:documentation>
             <xs:documentation>a) O preenchimento é obrigatório se {depIRRF}(./depIRRF) = [S];</xs:documentation>
             <xs:documentation>b) Não pode haver mais de um dependente com o mesmo número de CPF.</xs:documentation>
         </xs:annotation>
@@ -2397,6 +2369,21 @@
         </xs:restriction>
     </xs:simpleType>
 
+    <!-- Campo {notAFT} -->
+
+    <xs:simpleType name="TS_notAFT">
+        <xs:annotation>
+            <xs:documentation>Número da notificação de FGTS que deu origem à confissão.</xs:documentation>
+            <xs:documentation>Validação: Se o campo for preenchido:</xs:documentation>
+            <xs:documentation>a) {}(1200_ideEvento_perApur) deve ser igual ou posterior ao início do FGTS Digital;</xs:documentation>
+            <xs:documentation>b) Devem ser informados apenas caracteres alfanuméricos, com 9 (nove) posições.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="9" />
+            <xs:pattern value="[A-Za-z0-9]{9}" />
+        </xs:restriction>
+    </xs:simpleType>
+
     <!-- Campo {ideEstabLot/tpInsc} -->
 
     <xs:simpleType name="TS_tpInsc_EstabLot">
@@ -2451,7 +2438,7 @@
     <xs:simpleType name="TS_indSimples">
         <xs:annotation>
             <xs:documentation>Indicador de contribuição substituída.</xs:documentation>
-            <xs:documentation>Validação: O preenchimento do campo é obrigatório apenas no caso das empresas enquadradas no regime de tributação Simples Nacional, com tributação previdenciária substituída e não substituída ({classTrib}(1000_infoEmpregador_inclusao_infoCadastro_classTrib) em S-1000 = [03]). Para os demais empregadores, não deve ser informado.</xs:documentation>
+            <xs:documentation>Validação: O preenchimento do campo é obrigatório apenas no caso das empresas enquadradas no regime de tributação Simples Nacional, com tributação previdenciária substituída e não substituída em {perApur}(1200_ideEvento_perApur) ({classTrib}(1000_infoEmpregador_inclusao_infoCadastro_classTrib) em S-1000 = [03] em {perApur}(1200_ideEvento_perApur)). Para os demais empregadores, não deve ser informado.</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:byte">
             <xs:enumeration value="1">
@@ -2526,6 +2513,49 @@
                     <xs:documentation>Situação especial de apuração de IR</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {tpDesc} -->
+
+    <xs:simpleType name="TS_tpDesc">
+        <xs:annotation>
+            <xs:documentation>Indicativo do tipo de desconto.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>eConsignado</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {instFinanc} -->
+
+    <xs:simpleType name="TS_instFinanc">
+        <xs:annotation>
+            <xs:documentation>Código Bancário de Consignado concedente do empréstimo.</xs:documentation>
+            <xs:documentation>Validação: Deve ser um código válido, conforme Tabela  37 do eSocial Tabelas.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{3}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {nrDoc} -->
+
+    <xs:simpleType name="TS_nrDoc">
+        <xs:annotation>
+            <xs:documentation>Número do contrato referente ao empréstimo.</xs:documentation>
+            <xs:documentation>Validação: Deve obedecer ao que segue:</xs:documentation>
+            <xs:documentation>a) Somente são permitidos números, letras e os caracteres ".", "/", "-" e "_";</xs:documentation>
+            <xs:documentation>b) Os caracteres ".", "/", "-" e "_" não podem ser informados na primeira e na última posições.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2" />
+            <xs:maxLength value="15" />
+            <xs:pattern value="[A-Za-z0-9][-_A-Za-z0-9/.//]{0,13}[A-Za-z0-9]" />
         </xs:restriction>
     </xs:simpleType>
 
@@ -3025,6 +3055,11 @@
                     <xs:documentation>Reembolso efetuado pelo empregador como benefício do próprio empregador</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Ressarcimento pelo empregador de despesas com plano de saúde do trabalhador</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
@@ -3106,6 +3141,14 @@
                     <xs:documentation>1,0000</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campos {dtAdm}(S-2190, S-2200), {dtExercicio}(S-2200), {dtInicio}(S-2300), {dtDeslig}(S-2299), {dtTerm}(S-2299) -->
+
+    <xs:simpleType name="TS_dt1890">
+        <xs:restriction base="xs:date">
+            <xs:minInclusive value="1890-01-01" />
         </xs:restriction>
     </xs:simpleType>
 
@@ -3670,6 +3713,29 @@
             </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
+    
+    <xs:simpleType name="TS_tpRegTrab_1_2_3">
+        <xs:annotation>
+            <xs:documentation>Tipo de regime trabalhista.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>CLT - Consolidação das Leis de Trabalho e legislações trabalhistas específicas</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Estatutário/legislações específicas (servidor temporário, militar, agente político, etc.)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Contrato de servidor público declarado nulo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
 
     <!-- Campo {tpRegPrev} -->
    
@@ -3858,12 +3924,114 @@
         <xs:restriction base="TS_texto_255" />
     </xs:simpleType>
 
+    <!-- Campo {qtdHrsSem} -->
+
+    <xs:simpleType name="TS_qtdHrsSem">
+        <xs:annotation>
+            <xs:documentation>Quantidade média de horas relativas à jornada semanal do trabalhador.</xs:documentation>
+            <xs:documentation>Validação: Deve ser preenchida se {codCateg}(../codCateg) for diferente de [111]. Se informada, deve ser maior que 0 (zero).</xs:documentation>
+            <xs:documentation>Caso {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm) ou {dtTransf}(2200_vinculo_sucessaoVinc_dtTransf) (maior data entre elas) seja igual ou posterior a [2026-11-23]:</xs:documentation>
+            <xs:documentation>a) Se {tmpParc}(./tmpParc) = [1], deve ser menor ou igual a [25];</xs:documentation>
+            <xs:documentation>b) Se {tmpParc}(./tmpParc) = [2], deve ser menor ou igual a [30];</xs:documentation>
+            <xs:documentation>c) Se {tmpParc}(./tmpParc) = [3], deve ser menor ou igual a [26].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:decimal">
+            <xs:totalDigits value="4" />
+            <xs:fractionDigits value="2" />
+            <xs:minExclusive value="0" />
+            <xs:maxInclusive value="99.99" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {tpJornada} -->
+
+    <xs:simpleType name="TS_tpJornada">
+        <xs:annotation>
+            <xs:documentation>Tipo de jornada.</xs:documentation>
+            <xs:documentation>Validação: Se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2026-12-16], somente podem ser informados os valores [2, 7, 9, 13, 14, 15, 16, 17, 18, 19].</xs:documentation>
+            <xs:documentation>Caso {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) seja anterior a [2026-12-01], não podem ser informados os valores [13, 14, 15, 16, 17, 18, 19].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Jornada 12 x 36 (12 horas de trabalho seguidas de 36 horas ininterruptas de descanso)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Jornada com horário diário fixo e folga variável</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Jornada com horário diário fixo e folga fixa (no domingo)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="5">
+                <xs:annotation>
+                    <xs:documentation>Jornada com horário diário fixo e folga fixa (exceto no domingo)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="6">
+                <xs:annotation>
+                    <xs:documentation>Jornada com horário diário fixo e folga fixa (em outro dia da semana), com folga adicional periódica no domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="7">
+                <xs:annotation>
+                    <xs:documentation>Turno ininterrupto de revezamento</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="9">
+                <xs:annotation>
+                    <xs:documentation>Demais tipos de jornada</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="13">
+                <xs:annotation>
+                    <xs:documentation>Jornada com um DSR sempre no domingo e o outro em dia fixo da semana</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="14">
+                <xs:annotation>
+                    <xs:documentation>Jornada com um DSR sempre no domingo e o outro em dia variável</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="15">
+                <xs:annotation>
+                    <xs:documentation>Jornada com dois DSR em dias variáveis, com coincidência periódica com o domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="16">
+                <xs:annotation>
+                    <xs:documentation>Jornada com dois DSR em dias fixos da semana, distintos do domingo, acrescidos de folga extra periódica no domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="17">
+                <xs:annotation>
+                    <xs:documentation>Jornada com dois DSR em dias variáveis, nunca coincidentes com o domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="18">
+                <xs:annotation>
+                    <xs:documentation>Jornada com dois DSR em dias fixos da semana, nunca coincidentes com o domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="19">
+                <xs:annotation>
+                    <xs:documentation>Regime compensatório diferente do 5x2, previsto em convenção coletiva, acordo coletivo ou portaria, com média mínima de duas folgas semanais</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
     <!-- Campo {tmpParc} -->
 
     <xs:simpleType name="TS_tmpParc">
         <xs:annotation>
             <xs:documentation>Preencher com o código relativo ao tipo de contrato em tempo parcial.</xs:documentation>
             <xs:documentation>Validação: O código [1] só é válido se {codCateg}(../codCateg) = [104]. Os códigos [2, 3] não são válidos se {codCateg}(../codCateg) = [104].</xs:documentation>
+            <xs:documentation>Se {tpJornada}(./tpJornada) = [2] e {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm) ou {dtTransf}(2200_vinculo_sucessaoVinc_dtTransf) (maior data entre elas) for igual ou posterior a [2026-11-23], deve ser igual a [0].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:byte">
             <xs:enumeration value="0">
@@ -3887,6 +4055,25 @@
                 </xs:annotation>
             </xs:enumeration>
         </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {horNoturno} -->
+
+    <xs:simpleType name="TS_horNoturno">
+        <xs:annotation>
+            <xs:documentation>Indicar se a jornada semanal possui horário noturno (no todo ou em parte).</xs:documentation>
+            <xs:documentation>Validação: Informação obrigatória se {codCateg}(../codCateg) for diferente de [111].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_sim_nao" />
+    </xs:simpleType>
+
+    <!-- Campo {dscJorn} -->
+
+    <xs:simpleType name="TS_dscJorn">
+        <xs:annotation>
+            <xs:documentation>Descrição da jornada semanal contratual, contendo os dias da semana e os respectivos horários contratuais (entrada, saída e intervalos).</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_texto_999" />
     </xs:simpleType>
 
     <!-- Campo {codMotAfast} -->
@@ -3988,6 +4175,22 @@
         <xs:restriction base="TS_valorMonetario_positivo" />
     </xs:simpleType>
 
+    <!-- Campo {indCPFDesvinc} -->
+
+    <xs:simpleType name="TS_indCPFDesvinc">
+        <xs:annotation>
+            <xs:documentation>Indicativo de casos especiais de mudança de CPF.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se o novo CPF não possuir o {}(2299_ideVinculo_cpfTrab) vinculado na base da RFB.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="9">
+                <xs:annotation>
+                    <xs:documentation>CPF novo não possui CPFs vinculados na base da RFB</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
     <!-- Campo {indRemunCargo} -->
 
     <xs:simpleType name="TS_indRemunCargo">
@@ -4044,6 +4247,117 @@
         </xs:restriction>
     </xs:simpleType>
 
+    <!-- Campo {tpDepInst} -->
+
+    <xs:simpleType name="TS_tpDepInst">
+        <xs:annotation>
+            <xs:documentation>Tipo de dependente do instituidor da pensão por morte.</xs:documentation>
+            <xs:documentation>Validação: Se o campo não for informado e {dtIniBeneficio}(2410_infoBenInicio_dtIniBeneficio) >= [2025-11-24], retornar alerta.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="01">
+                <xs:annotation>
+                    <xs:documentation>Cônjuge</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="02">
+                <xs:annotation>
+                    <xs:documentation>Companheiro(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="03">
+                <xs:annotation>
+                    <xs:documentation>Filho(a) até 21 anos</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="04">
+                <xs:annotation>
+                    <xs:documentation>Enteado(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="05">
+                <xs:annotation>
+                    <xs:documentation>Ex-companheiro(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="06">
+                <xs:annotation>
+                    <xs:documentation>Irmão(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="07">
+                <xs:annotation>
+                    <xs:documentation>Neto(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="08">
+                <xs:annotation>
+                    <xs:documentation>Filha maior solteira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="09">
+                <xs:annotation>
+                    <xs:documentation>Pais</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="10">
+                <xs:annotation>
+                    <xs:documentation>Menor sob guarda ou tutela</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="11">
+                <xs:annotation>
+                    <xs:documentation>Filho(a) maior inválido ou com deficiência</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="12">
+                <xs:annotation>
+                    <xs:documentation>Ex-cônjuge</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="13">
+                <xs:annotation>
+                    <xs:documentation>Avós</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="14">
+                <xs:annotation>
+                    <xs:documentation>Bisavós</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="15">
+                <xs:annotation>
+                    <xs:documentation>Bisneto(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="16">
+                <xs:annotation>
+                    <xs:documentation>Curatelado(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="17">
+                <xs:annotation>
+                    <xs:documentation>Designado(a)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>            
+            <xs:enumeration value="99">
+                <xs:annotation>
+                    <xs:documentation>Agregados/Outros</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+     
+    <!-- Campo {descrDepInst} -->
+
+    <xs:simpleType name="TS_descrDepInst">
+        <xs:annotation>
+            <xs:documentation>Informar a descrição da dependência do instituidor da pensão por morte.</xs:documentation>
+            <xs:documentation>Validação: Informação obrigatória e exclusiva se {tpDepInst}(./tpDepInst) = [99].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_texto_100" />
+    </xs:simpleType>
+
     <!-- Campo {origem} -->
 
     <xs:simpleType name="TS_origem">
@@ -4053,12 +4367,17 @@
         <xs:restriction base="xs:byte">
             <xs:enumeration value="1">
                 <xs:annotation>
-                    <xs:documentation>Processo judicial</xs:documentation>
+                    <xs:documentation>Processo judicial trabalhista</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
             <xs:enumeration value="2">
                 <xs:annotation>
                     <xs:documentation>Demanda submetida à CCP ou ao NINTER</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Processo da Justiça Comum</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
         </xs:restriction>
@@ -4079,7 +4398,7 @@
             </xs:enumeration>
             <xs:enumeration value="1">
                 <xs:annotation>
-                    <xs:documentation>13° salário ({codIncCP}(1010_infoRubrica_inclusao_dadosRubrica_codIncCP) em S-1010 = [12, 14, 16, 22, 26, 32, 92, 94, 96, 98])</xs:documentation>
+                    <xs:documentation>13° salário ({codIncCP}(1010_infoRubrica_inclusao_dadosRubrica_codIncCP) em S-1010 = [12, 14, 16, 22, 24, 26, 28, 32, 92, 94, 96, 98])</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
         </xs:restriction>
